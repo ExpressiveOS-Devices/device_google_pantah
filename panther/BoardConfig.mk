@@ -16,6 +16,3 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 include $(DEVICE_PATH)/BoardConfigCommon.mk
 
 include $(VENDOR_PATH)/BoardConfigVendor.mk
-
-# Match CP3A vendor/product priv-app framework-res resource IDs
-$(call soong_config_set,grapheneos,framework_res_id_map,cp3a)
