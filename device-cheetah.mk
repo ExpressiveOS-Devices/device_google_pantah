@@ -66,17 +66,19 @@ DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/device_framework_matrix_product.xml
 
 # Adaptive Connectivity Services (SCONE) and Google Fi (Tycho)
+ifeq ($(WITH_GMS),true)
 PRODUCT_PACKAGES += \
     SCONE-v77459 \
     Tycho
 
-# NFC on after a clean flash, as stock
-PRODUCT_PACKAGES += \
-    NfcOverlayCheetah
-
 # Keep Google Play services from preparing Google's OTAs (sysconfig/disable-google-ota.xml).
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/sysconfig/disable-google-ota.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/disable-google-ota.xml
+endif
+
+# NFC on after a clean flash, as stock
+PRODUCT_PACKAGES += \
+    NfcOverlayCheetah
 
 # Values stock cheetah (CP3A.261005.002.A1) sets that our build left at the AOSP default
 PRODUCT_PACKAGES += \
