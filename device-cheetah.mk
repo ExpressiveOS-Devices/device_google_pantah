@@ -84,10 +84,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ConnectivityOverlayStockCheetah \
     FrameworkResOverlayStockCheetah \
-    MediaProviderOverlayStockCheetah \
     SettingsOverlayStockCheetah \
-    SystemUIOverlayStockCheetah \
     WifiOverlayStockCheetah
+
+ifeq ($(WITH_GMS),true)
+PRODUCT_PACKAGES += \
+    MediaProviderOverlayStockCheetah \
+    SystemUIOverlayStockCheetah
+endif
 
 # Wild Kernels' boot (EOS_WILD_BOOT, BoardConfig): its release, 6.x.y-androidNN-Wild, isn't a
 # GKI release string, so the build's kernel VINTF check can't tell its kernel FCM level and
