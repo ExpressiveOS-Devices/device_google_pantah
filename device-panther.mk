@@ -13,7 +13,6 @@ PRODUCT_PACKAGES += \
     FrameworkResOverlayVendorPantah \
     ONSOverlayVendorPantah \
     PixelNfcOverlayPantah \
-    SafetyRegulatoryInfoOverlayProductPantah \
     SystemUIGoogleOverlayVendorPantah
 
 PRODUCT_PACKAGES += \
